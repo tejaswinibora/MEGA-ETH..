@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MEGA ETH CRYPTO | Revolution Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --gold:#e9bd58;
+ --blue:#00d9ff;
+ --bg:#050811;
+ --panel:#101827;
+ --text:#f4f7ff;
+ --muted:#9ba9bf;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit;}
+
+header {
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(5,8,17,.94);
+ border-bottom:1px solid #263449;
+ backdrop-filter:blur(15px);
+}
+
+.nav {
+ max-width:1250px;
+ margin:auto;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo {
+ font-family:Orbitron,sans-serif;
+ color:var(--gold);
+ font-size:19px;
+ font-weight:800;
+}
+
+.logo span {color:var(--blue);}
+
+nav {
+ display:flex;
+ gap:23px;
+ align-items:center;
+}
+
+nav a {
+ font-size:12px;
+ color:#cbd5e1;
+ transition:.3s;
+}
+
+nav a:hover {color:var(--gold);}
+
+.menu-btn {
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:26px;
+}
+
+.hero {
+ min-height:690px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:80px 20px;
+ position:relative;
+ background:
+ radial-gradient(ellipse at 50% 40%,#173b5080,transparent 55%),
+ linear-gradient(135deg,#050811,#0b1326,#050811);
+}
+
+.hero:before {
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:
+ linear-gradient(#ffffff08 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+ background-size:45px 45px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+.hero-content {
+ position:relative;
+ max-width:950px;
+}
+
+.tag {
+ color:var(--blue);
+ letter-spacing:5px;
+ font-size:12px;
+ margin-bottom:25px;
+}
+
+.hero h1 {
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(35px,7vw,75px);
+ line-height:1.2;
+ font-weight:800;
+}
+
+.hero h1 span {color:var(--gold);}
+
+.hero h2 {
+ font-size:clamp(17px,3vw,25px);
+ letter-spacing:5px;
+ color:var(--blue);
+ margin-top:20px;
+}
+
+.hero p {
+ max-width:680px;
+ margin:30px auto;
+ line-height:1.9;
+ color:var(--muted);
+ font-size:15px;
+}
+
+.btn {
+ display:inline-block;
+ padding:15px 28px;
+ margin:8px;
+ border-radius:5px;
+ background:linear-gradient(100deg,#dcae49,#ffe5a0);
+ color:#111;
+ font-weight:800;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+.btn-outline {
+ background:transparent;
+ border:1px solid var(--blue);
+ color:var(--blue);
+}
+
+section {
+ padding:85px 20px;
+}
+
+.container {
+ max-width:1150px;
+ margin:auto;
+}
+
+.section-head {
+ text-align:center;
+ margin-bottom:50px;
+}
+
+.section-head small {
+ color:var(--blue);
+ letter-spacing:4px;
+ font-size:11px;
+}
+
+.section-head h2 {
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(25px,4vw,38px);
+ margin-top:15px;
+}
+
+.section-head p {
+ color:var(--muted);
+ margin-top:15px;
+ line-height:1.8;
+}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-top:-45px;
+ position:relative;
+ z-index:2;
+}
+
+.stat {
+ background:#101a2c;
+ border:1px solid #283b52;
+ padding:28px 12px;
+ text-align:center;
+ border-radius:8px;
+}
+
+.stat h3 {
+ color:var(--gold);
+ font-family:Orbitron,sans-serif;
+ font-size:22px;
+}
+
+.stat p {
+ color:var(--muted);
+ font-size:11px;
+ margin-top:12px;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.card {
+ background:linear-gradient(145deg,#111c2d,#0a101d);
+ border:1px solid #25374d;
+ border-radius:10px;
+ padding:30px;
+ transition:.3s;
+}
+
+.card:hover {
+ transform:translateY(-7px);
+ border-color:var(--blue);
+}
+
+.card .icon {
+ font-size:32px;
+ margin-bottom:20px;
+}
+
+.card h3 {
+ color:var(--gold);
+ font-size:17px;
+ margin-bottom:14px;
+}
+
+.card p {
+ color:var(--muted);
+ line-height:1.8;
+ font-size:13px;
+}
+
+.vision {
+ background:linear-gradient(120deg,#0d192b,#09101d);
+}
+
+.vision-content {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+
+.vision h2 {
+ font-family:Orbitron,sans-serif;
+ font-size:35px;
+ line-height:1.4;
+}
+
+.vision h2 span {color:var(--gold);}
+
+.vision p {
+ color:var(--muted);
+ line-height:2;
+ margin-top:20px;
+ font-size:14px;
+}
+
+.vision-box {
+ border:1px solid #28445b;
+ padding:35px;
+ border-radius:12px;
+ background:#101d2d;
+}
+
+.vision-box h3 {
+ color:var(--blue);
+ margin-bottom:20px;
+}
+
+.vision-box li {
+ list-style:none;
+ padding:13px 0;
+ border-bottom:1px solid #29384a;
+ color:#c5d0df;
+ font-size:13px;
+}
+
+.prediction {
+ background:#080e19;
+}
+
+.predict-box {
+ max-width:750px;
+ margin:auto;
+ background:#101b2d;
+ border:1px solid #34465e;
+ border-radius:12px;
+ padding:35px;
+}
+
+.predict-box label {
+ display:block;
+ color:var(--muted);
+ font-size:13px;
+ margin:18px 0 8px;
+}
+
+.predict-box input,
+.predict-box select {
+ width:100%;
+ padding:14px;
+ background:#07101e;
+ color:white;
+ border:1px solid #344b65;
+ border-radius:5px;
+ font-size:15px;
+}
+
+.predict-box button {
+ margin-top:25px;
+ width:100%;
+ padding:15px;
+ background:linear-gradient(90deg,#d6a843,#ffe39c);
+ border:none;
+ border-radius:5px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.result {
+ display:none;
+ margin-top:25px;
+ padding:20px;
+ background:#071321;
+ border:1px solid var(--blue);
+ border-radius:8px;
+}
+
+.result h3 {
+ color:var(--gold);
+ margin-bottom:12px;
+}
+
+.result p {
+ line-height:2;
+ color:#d2dce9;
+}
+
+.note {
+ font-size:11px;
+ color:#aab8ca;
+ margin-top:20px;
+ line-height:1.8;
+}
+
+.roadmap {
+ border-left:2px solid var(--blue);
+ margin-left:20px;
+ padding-left:30px;
+}
+
+.roadmap-item {
+ position:relative;
+ padding:0 0 35px;
+}
+
+.roadmap-item:before {
+ content:"";
+ position:absolute;
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:var(--gold);
+ left:-37px;
+ top:5px;
+}
+
+.roadmap-item h3 {
+ color:var(--gold);
+ margin-bottom:10px;
+}
+
+.roadmap-item p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.market {
+ background:#0d1625;
+}
+
+.market-box {
+ background:#101b2d;
+ border:1px solid #263c53;
+ border-radius:10px;
+ padding:30px;
+}
+
+.market-box h3 {
+ color:var(--gold);
+ margin-bottom:15px;
+}
+
+.market-box p {
+ color:var(--muted);
+ line-height:1.9;
+ font-size:13px;
+}
+
+.market-chart {
+ width:100%;
+ height:180px;
+ margin-top:25px;
+}
+
+footer {
+ text-align:center;
+ padding:50px 20px;
+ background:#03060c;
+ border-top:1px solid #27364a;
+}
+
+footer h2 {
+ font-family:Orbitron,sans-serif;
+ color:var(--gold);
+ font-size:20px;
+}
+
+footer p {
+ color:var(--muted);
+ font-size:12px;
+ margin-top:15px;
+ line-height:2;
+}
+
+footer .copyright {
+ margin-top:30px;
+ border-top:1px solid #263447;
+ padding-top:20px;
+}
+
+@media(max-width:800px) {
+ nav {
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;
+  width:100%;
+  background:#0b1424;
+  flex-direction:column;
+  padding:25px;
+ }
+ nav.active {display:flex;}
+ .menu-btn {display:block;}
+ .stats {grid-template-columns:repeat(2,1fr);}
+ .grid {grid-template-columns:1fr;}
+ .vision-content {grid-template-columns:1fr;}
+ .hero {min-height:570px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+ <div class="logo">MEGA ETH <span>CRYPTO</span></div>
+
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+ <nav id="navigation">
+  <a href="#home">HOME</a>
+  <a href="#vision">VISION</a>
+  <a href="#technology">TECHNOLOGY</a>
+  <a href="#prediction">PREDICTION</a>
+  <a href="#market">MARKET</a>
+  <a href="#roadmap">ROADMAP</a>
+  <a href="#about">ABOUT</a>
+ </nav>
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="hero-content">
+
+<div class="tag">THE NEXT DIGITAL REVOLUTION</div>
+
+<h1>MEGA ETH <span>CRYPTO</span></h1>
+
+<h2>REVOLUTION TECHNOLOGY</h2>
+
+<p>
+Building a new vision for the digital economy
+through blockchain innovation, decentralized
+technology, intelligent systems and future-ready
+crypto infrastructure.
+</p>
+
+<a class="btn" href="#vision">EXPLORE OUR VISION</a>
+<a class="btn btn-outline" href="#technology">OUR TECHNOLOGY</a>
+
+</div>
+</section>
+
+<!-- STATS -->
+
+<div class="container stats">
+ <div class="stat">
+  <h3>WEB 3.0</h3>
+  <p>DECENTRALIZED FUTURE</p>
+ </div>
+
+ <div class="stat">
+  <h3>BLOCKCHAIN</h3>
+  <p>SECURE TECHNOLOGY</p>
+ </div>
+
+ <div class="stat">
+  <h3>AI + DATA</h3>
+  <p>INTELLIGENT ANALYSIS</p>
+ </div>
+
+ <div class="stat">
+  <h3>GLOBAL</h3>
+  <p>DIGITAL ECOSYSTEM</p>
+ </div>
+</div>
+
+<!-- VISION -->
+
+<section class="vision" id="vision">
+<div class="container vision-content">
+
+<div>
+ <div class="tag">OUR VISION</div>
+
+ <h2>
+ A NEW ERA OF
+ <span>CRYPTO REVOLUTION</span>
+ </h2>
+
+ <p>
+ Our vision is to explore the next generation
+ of digital financial technology.
+ </p>
+
+ <p>
+ MEGA ETH CRYPTO aims to build a technology-driven
+ ecosystem focused on blockchain, transparency,
+ decentralized applications and global digital
+ innovation.
+ </p>
+
+ <p>
+ We believe the future of technology will be
+ powered by innovation, accessibility and
+ intelligent digital infrastructure.
+ </p>
+</div>
+
+<div class="vision-box">
+ <h3>OUR CORE OBJECTIVES</h3>
+ <ul>
+  <li>✓ Blockchain Technology Development</li>
+  <li>✓ Digital Asset Research</li>
+  <li>✓ Smart Contract Innovation</li>
+  <li>✓ AI-Powered Market Analysis</li>
+  <li>✓ Global Digital Ecosystem</li>
+  <li>✓ Future Financial Technology</li>
+ </ul>
+</div>
+
+</div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology">
+<div class="container">
+
+<div class="section-head">
+ <small>INNOVATION & DEVELOPMENT</small>
+ <h2>OUR TECHNOLOGY</h2>
+ <p>Exploring the technologies that shape tomorrow.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+ <div class="icon">⛓️</div>
+ <h3>BLOCKCHAIN</h3>
+ <p>
+ Distributed ledger technology designed to
+ provide transparent, verifiable and secure
+ digital transactions.
+ </p>
+</div>
+
+<div class="card">
+ <div class="icon">Ξ</div>
+ <h3>ETHEREUM TECHNOLOGY</h3>
+ <p>
+ Exploring Ethereum infrastructure, decentralized
+ applications and blockchain-based innovation.
+ </p>
+</div>
+
+<div class="card">
+ <div class="icon">📜</div>
+ <h3>SMART CONTRACTS</h3>
+ <p>
+ Automated digital agreements that execute
+ predefined conditions using blockchain.
+ </p>
+</div>
+
+<div class="card">
+ <div class="icon">🤖</div>
+ <h3>ARTIFICIAL INTELLIGENCE</h3>
+ <p>
+ AI-assisted research, data processing,
+ pattern recognition and intelligent analytics.
+ </p>
+</div>
+
+<div class="card">
+ <div class="icon">🌐</div>
+ <h3>WEB 3.0</h3>
+ <p>
+ Exploring decentralized internet infrastructure,
+ digital ownership and open applications.
+ </p>
+</div>
+
+<div class="card">
+ <div class="icon">🔐</div>
+ <h3>CYBER SECURITY</h3>
+ <p>
+ Research into digital security, encryption,
+ wallet safety and risk management.
+ </p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PRICE PREDICTION -->
+
+<section class="prediction" id="prediction">
+<div class="container">
+
+<div class="section-head">
+ <small>CRYPTO INTELLIGENCE</small>
+ <h2>PRICE PREDICTION LAB</h2>
+ <p>Explore hypothetical future price scenarios.</p>
+</div>
+
+<div class="predict-box">
+
+<h3 style="color:#e9bd58">CRYPTO PRICE SCENARIO CALCULATOR</h3>
+
+<label>Current Price (USD)</label>
+<input type="number" id="price" placeholder="Enter current price" min="0" step="any">
+
+<label>Expected Annual Change (%)</label>
+<input type="number" id="growth" placeholder="Example: 15" step="any">
+
+<label>Time Period</label>
+<select id="years">
+ <option value="1">1 Year</option>
+ <option value="2">2 Years</option>
+ <option value="3">3 Years</option>
+ <option value="5">5 Years</option>
+ <option value="10">10 Years</option>
+</select>
+
+<button onclick="calculatePrediction()">
+CALCULATE SCENARIO
+</button>
+
+<div class="result" id="result">
+ <h3>ESTIMATED SCENARIO</h3>
+ <p id="resultText"></p>
+</div>
+
+<p class="note">
+DISCLAIMER: This is a mathematical scenario calculator,
+not an AI forecast or guaranteed price prediction.
+Actual cryptocurrency prices are volatile and may
+increase or decrease significantly.
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- MARKET -->
+
+<section class="market" id="market">
+<div class="container">
+
+<div class="section-head">
+ <small>DIGITAL ASSET INTELLIGENCE</small>
+ <h2>MARKET ANALYSIS</h2>
+ <p>Understanding the factors influencing cryptocurrency markets.</p>
+</div>
+
+<div class="grid">
+
+<div class="market-box">
+ <h3>MARKET TRENDS</h3>
+ <p>
+ Study historical market movements, volatility,
+ trading volume and long-term trends.
+ </p>
+</div>
+
+<div class="market-box">
+ <h3>TECHNICAL ANALYSIS</h3>
+ <p>
+ Explore price charts, moving averages,
+ RSI, support and resistance levels.
+ </p>
+</div>
+
+<div class="market-box">
+ <h3>FUNDAMENTAL ANALYSIS</h3>
+ <p>
+ Research blockchain adoption, network activity,
+ technology development and market demand.
+ </p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ROADMAP -->
+
+<section id="roadmap">
+<div class="container">
+
+<div class="section-head">
+ <small>OUR DEVELOPMENT JOURNEY</small>
+ <h2>ROADMAP 2027–2030</h2>
+ <p>Proposed development vision and milestones.</p>
+</div>
+
+<div class="roadmap">
+
+<div class="roadmap-item">
+ <h3>2027 — FOUNDATION</h3>
+ <p>
+ Brand development, research, website infrastructure
+ and technology planning.
+ </p>
+</div>
+
+<div class="roadmap-item">
+ <h3>2028 — TECHNOLOGY DEVELOPMENT</h3>
+ <p>
+ Explore blockchain integrations, smart contract
+ architecture and security research.
+ </p>
+</div>
+
+<div class="roadmap-item">
+ <h3>2029 — ECOSYSTEM EXPANSION</h3>
+ <p>
+ Develop decentralized application concepts,
+ analytics systems and digital infrastructure.
+ </p>
+</div>
+
+<div class="roadmap-item">
+ <h3>2030 — GLOBAL VISION</h3>
+ <p>
+ Explore global partnerships, ecosystem development
+ and future technology opportunities.
+ </p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="vision" id="about">
+<div class="container">
+
+<div class="section-head">
+ <small>WHO WE ARE</small>
+ <h2>ABOUT MEGA ETH CRYPTO</h2>
+</div>
+
+<div class="vision-box">
+ <p style="color:#c3d0e2;line-height:2">
+ MEGA ETH CRYPTO REVOLUTION TECHNOLOGY is a
+ technology-focused brand built around the vision
+ of digital innovation.
+
+ Our areas of interest include blockchain
+ technology, Ethereum infrastructure, artificial
+ intelligence, decentralized applications and
+ cryptocurrency market research.
+
+ Our mission is to explore emerging technologies
+ and contribute to the evolution of the digital world.
+ </p>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<h2>MEGA ETH CRYPTO</h2>
+
+<p>REVOLUTION TECHNOLOGY</p>
+
+<p>
+INNOVATION | BLOCKCHAIN | TECHNOLOGY | FUTURE
+</p>
+
+<div class="copyright">
+© 2026 MEGA ETH CRYPTO. All Rights Reserved.
+</div>
+
+<p>
+Cryptocurrency investments involve substantial risk.
+This website does not guarantee profits or future prices.
+</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+ document.getElementById("navigation")
+ .classList.toggle("active");
+}
+
+function calculatePrediction() {
+
+ const price = parseFloat(document.getElementById("price").value);
+ const growth = parseFloat(document.getElementById("growth").value);
+ const years = parseInt(document.getElementById("years").value);
+
+ if (!Number.isFinite(price) || price <= 0 ||
+     !Number.isFinite(growth) || growth <= -100) {
+  alert("Please enter a valid price and annual change.");
+  return;
+ }
+
+ const future = price * Math.pow(1 + growth/100, years);
+ const change = ((future-price)/price)*100;
+
+ document.getElementById("resultText").innerHTML =
+  "Initial Price: $" + price.toFixed(4) +
+  "<br>Annual Assumption: " + growth + "%" +
+  "<br>Time Period: " + years + " Years" +
+  "<br>Illustrative Future Price: $" + future.toFixed(4) +
+  "<br>Total Scenario Change: " + change.toFixed(2) + "%";
+
+ document.getElementById("result").style.display="block";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGA-ETH Registration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#050505,#17202d,#000);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    background: #101720;
+    padding: 30px 25px;
+    border: 1px solid #c5a04e;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(197,160,78,.2);
+}
+
+.logo {
+    text-align: center;
+    color: #d9b45b;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.heading {
+    text-align: center;
+    font-size: 19px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+label {
+    display: block;
+    color: #d9b45b;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #080d14;
+    border: 1px solid #555;
+    border-radius: 6px;
+    color: white;
+    margin-bottom: 17px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #d9b45b;
+}
+
+.verify-row {
+    display: flex;
+    gap: 8px;
+}
+
+.verify-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.verify-btn {
+    height: 43px;
+    padding: 0 12px;
+    background: #c5a04e;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+    background: #c5a04e;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">MEGA-ETH</div>
+<div class="heading">REGISTRATION</div>
+
+<form onsubmit="registerUser(event)">
+
+<label>User Full Name</label>
+<input type="text" id="fullname"
+placeholder="Enter Full Name" required>
+
+<label>Mail ID</label>
+<input type="email" id="email"
+placeholder="Enter Email Address" required>
+
+<label>MEGA ETH CRYPTO ADDRESS</label>
+<input type="text" id="crypto"
+placeholder="Enter MEGA ETH Address" required>
+
+<label>Create Password</label>
+<input type="password" id="password"
+placeholder="Create Password" minlength="8" required>
+
+<label>Confirm Password</label>
+<input type="password" id="confirm"
+placeholder="Confirm Password" required>
+
+<label>Mail Verification</label>
+
+<div class="verify-row">
+<input type="text" id="otp"
+placeholder="Enter Verification Code" required>
+
+<button type="button" class="verify-btn"
+onclick="sendOTP()">Send Code</button>
+</div>
+
+<button type="submit" class="submit">
+SUBMIT REGISTRATION
+</button>
+
+</form>
+
+<div class="footer">
+MEGA-ETH CRYPTO REVOLUTION TECHNOLOGY
+</div>
+
+</div>
+
+<script>
+
+let generatedOTP = "";
+
+function sendOTP() {
+    let email = document.getElementById("email").value;
+
+    if (!email) {
+        alert("Please enter your Mail ID.");
+        return;
+    }
+
+    generatedOTP = Math.floor(
+        100000 + Math.random() * 900000
+    ).toString();
+
+    alert("DEMO OTP: " + generatedOTP);
+}
+
+function registerUser(event) {
+    event.preventDefault();
+
+    let fullname = document.getElementById("fullname").value;
+    let email = document.getElementById("email").value;
+    let crypto = document.getElementById("crypto").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+    let otp = document.getElementById("otp").value;
+
+    if (password !== confirm) {
+        alert("Password does not match!");
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters.");
+        return;
+    }
+
+    if (!generatedOTP || otp !== generatedOTP) {
+        alert("Invalid or missing verification code!");
+        return;
+    }
+
+    alert("Registration Demo Successful!");
+
+    console.log({
+        fullname,
+        email,
+        crypto
+    });
+}
+
+</script>
+
+</body>
+</html>

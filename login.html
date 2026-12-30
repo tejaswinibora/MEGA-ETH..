@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGA-ETH LOGIN</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #050505, #17202d, #000000);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 390px;
+    padding: 35px 25px;
+    background: rgba(15, 20, 28, 0.95);
+    border: 1px solid #b89542;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(184,149,66,0.2);
+}
+
+.logo {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #d9b45b;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.heading {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #d9b45b;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    background: #080d14;
+    border: 1px solid #555;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #d9b45b;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+.submit {
+    background: #c5a04e;
+    color: #000;
+    flex: 1;
+}
+
+.forgot {
+    background: transparent;
+    color: #d9b45b;
+    padding: 8px 0;
+}
+
+.divider {
+    border-top: 1px solid #444;
+    margin: 25px 0;
+}
+
+.new-submit {
+    width: 100%;
+    background: transparent;
+    color: #d9b45b;
+    border: 1px solid #c5a04e;
+    padding: 14px;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">MEGA-ETH</div>
+
+    <div class="heading">LOGIN</div>
+
+    <form onsubmit="login(event)">
+
+        <label>Login Email</label>
+        <input type="email" id="email"
+        placeholder="Enter Email Address" required>
+
+        <label>Password</label>
+        <input type="password" id="password"
+        placeholder="Enter Password" required>
+
+        <div class="actions">
+
+            <button type="submit" class="submit">
+                Submit
+            </button>
+
+            <button type="button" class="forgot"
+            onclick="forgotPassword()">
+                Forget Password
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="divider"></div>
+
+    <button class="new-submit"
+    onclick="newSubmission()">
+        New Submission
+    </button>
+
+</div>
+
+<script>
+
+function login(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    alert("Login system backend connection required.");
+}
+
+function forgotPassword() {
+    alert("Password Recovery Page");
+}
+
+function newSubmission() {
+    window.location.href = "register.html";
+}
+
+</script>
+
+</body>
+</html>
